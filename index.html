@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oleksandra Korabelnikova - Sales Manager & Cloud Security Specialist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #0a0a0a;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        .profile-image-container {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #667eea);
+            background-size: 300% 300%;
+            animation: gradientShift 4s ease infinite;
+            padding: 4px;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #2a2a3e;
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .typing-text {
+            font-size: 1.5em;
+            color: #a8b2d1;
+            margin-bottom: 30px;
+            min-height: 60px;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: #667eea;
+            margin-left: 5px;
+            animation: blink 1s infinite;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+            animation: fadeInUp 1s ease-out 1s backwards;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .social-icon:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            display: flex;
+            gap: 10px;
+            animation: fadeInDown 1s ease-out 1.5s backwards;
+        }
+
+        .lang-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a8b2d1;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .lang-btn:hover::before {
+            width: 100px;
+            height: 100px;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .lang-btn.active {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.2);
+            color: #667eea;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            color: #667eea;
+            font-size: 2em;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #a8b2d1;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        section {
+            margin-bottom: 100px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 3em;
+            margin-bottom: 50px;
+            text-align: center;
+            color: white;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            color: white;
+        }
+
+        .about-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #a8b2d1;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: rgba(26, 26, 46, 0.5);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+            border-color: #667eea;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .skill-category h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            color: #a8b2d1;
+            padding: 8px 0;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .skill-category li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding: 50px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: rgba(26, 26, 46, 0.5);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border: 4px solid #0a0a0a;
+            border-radius: 50%;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -60px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -60px;
+        }
+
+        .timeline-content h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content .company {
+            color: #a8b2d1;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content .date {
+            color: #8892b0;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .timeline-content ul {
+            list-style: none;
+        }
+
+        .timeline-content li {
+            color: #a8b2d1;
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .timeline-content li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(26, 26, 46, 0.5);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: #667eea;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .project-card h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .project-card .project-type {
+            color: #8892b0;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: #a8b2d1;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .project-card .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tech-tag {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        /* Education Section */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .education-card {
+            background: rgba(26, 26, 46, 0.5);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .education-card:hover {
+            transform: translateY(-10px);
+            border-color: #667eea;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .education-card h3 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .education-card .institution {
+            color: #a8b2d1;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .education-card .date {
+            color: #8892b0;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .education-card .details {
+            color: #a8b2d1;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            text-align: center;
+            color: white;
+        }
+
+        .contact-content p {
+            font-size: 1.2em;
+            color: #a8b2d1;
+            margin-bottom: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #a8b2d1;
+            font-size: 1.1em;
+        }
+
+        .contact-item i {
+            color: #667eea;
+            font-size: 1.5em;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 10, 10, 0.95);
+            color: #a8b2d1;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .typing-text {
+                font-size: 1.2em;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+                align-items: flex-start;
+                padding-left: 50px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content::before,
+            .timeline-item:nth-child(even) .timeline-content::before {
+                left: -60px;
+                right: auto;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+
+            .projects-grid,
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button class="lang-btn active" onclick="switchLanguage('en')" title="English">🇬🇧</button>
+        <button class="lang-btn" onclick="switchLanguage('uk')" title="Українська">🇺🇦</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="profile-image-container">
+                <div class="profile-image">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%232a2a3e' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='80' fill='%23667eea'%3EOK%3C/text%3E%3C/svg%3E" alt="Oleksandra Korabelnikova">
+                </div>
+            </div>
+            <h1>Oleksandra Korabelnikova</h1>
+            <div id="typing-text" class="typing-text"></div>
+            <div class="social-links">
+                <a href="mailto:korabelnikovaaleksandta20051@gmail.com" class="social-icon" title="Email">✉</a>
+                <a href="tel:+4915154015108" class="social-icon" title="Phone">📞</a>
+                <a href="#contact" class="social-icon" title="Contact">💬</a>
+            </div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- About Section -->
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        I'm an <span class="highlight">ambitious and results-driven professional</span> with a proven background in sales management and office operations. Currently based in <span class="highlight">Berlin, Germany</span>, I'm expanding my expertise in cloud security and IT systems.
+                    </p>
+                    <p>
+                        With extensive experience in <span class="highlight">telecommunications sales</span> and a strong foundation in <span class="highlight">data analysis</span>, I bring a unique blend of business acumen and technical skills. I'm highly skilled in advanced Microsoft Excel, including pivot tables, dashboards, and complex data analysis.
+                    </p>
+                    <p>
+                        Currently advancing my expertise in <span class="highlight">cloud security, VPN configuration, and Linux administration</span> through hands-on projects. Known for exceptional organizational skills, precision under pressure, and a proactive approach to problem-solving.
+                    </p>
+                </div>
+                <div class="about-text">
+                    <p>
+                        <strong style="color: #667eea; font-size: 1.2em;">Key Strengths:</strong>
+                    </p>
+                    <p>✓ Sales Management & Business Development</p>
+                    <p>✓ Cloud Security & Network Configuration</p>
+                    <p>✓ Advanced Data Analysis & Excel</p>
+                    <p>✓ Multilingual Communication</p>
+                    <p>✓ Problem-Solving & Technical Documentation</p>
+                    <p>✓ Workflow Optimization</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <h2>Professional Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Sales Manager</h3>
+                        <div class="company">Kyivstar | Ukraine</div>
+                        <div class="date">July 2020 - February 2022</div>
+                        <ul>
+                            <li>Led the full sales cycle from first contact to contract signing, coordinating internal teams as needed</li>
+                            <li>Built and maintained strong relationships with VP/C-level leaders across business and IT</li>
+                            <li>Demonstrated in-depth understanding of telecommunications products and services</li>
+                            <li>Strategized with team to win market share from competitors</li>
+                            <li>Consistently met and exceeded sales targets through effective negotiation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Sales Manager</h3>
+                        <div class="company">Alfa Leasing | Ukraine</div>
+                        <div class="date">March 2021 - February 2022</div>
+                        <ul>
+                            <li>Improved workflow efficiency by coordinating cross-functional teams and solving operational issues</li>
+                            <li>Applied strong problem-solving and technical skills to streamline processes</li>
+                            <li>Identified and cultivated new business opportunities within the agricultural sector</li>
+                            <li>Assessed client needs and tailored solutions to meet those needs effectively</li>
+                            <li>Built and maintained a network of contacts within agricultural and leasing industries</li>
+                            <li>Used data-driven approaches to optimize operations and support system functionality</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>Technical Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Cloud & Network Security Lab</h3>
+                    <div class="project-type">Microsoft Azure | OpenVPN Configuration</div>
+                    <p><strong>Duration:</strong> March 2025 - June 2025</p>
+                    <p>Configured an OpenVPN server on a Linux VM to route all traffic through a secure VPN tunnel. Gained hands-on experience with cloud-based virtual private networks and Linux system administration.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Azure</span>
+                        <span class="tech-tag">OpenVPN</span>
+                        <span class="tech-tag">Linux</span>
+                        <span class="tech-tag">SSH</span>
+                        <span class="tech-tag">PuTTY</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Advanced VPN Configuration</h3>
+                    <div class="project-type">Linux System Administration | Network Security</div>
+                    <p><strong>Duration:</strong> July 2025 - December 2025</p>
+                    <p>Implemented comprehensive OpenVPN server configuration including routing, firewall rules, and automated client configuration generation. Set up full-tunnel VPN routing with proper security measures.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">OpenVPN</span>
+                        <span class="tech-tag">UFW Firewall</span>
+                        <span class="tech-tag">systemd</span>
+                        <span class="tech-tag">Git</span>
+                        <span class="tech-tag">Routing</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Cloud Infrastructure Management</h3>
+                    <div class="project-type">Azure Virtual Machines | Network Configuration</div>
+                    <p><strong>Duration:</strong> Ongoing</p>
+                    <p>Managed Azure VM networking, implemented security best practices, and automated deployment processes using system tools. Developed expertise in cloud operations and remote server management.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Azure VMs</span>
+                        <span class="tech-tag">Networking</span>
+                        <span class="tech-tag">Security</span>
+                        <span class="tech-tag">Automation</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2>Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>💼 Business Skills</h3>
+                    <ul>
+                        <li>Sales Management</li>
+                        <li>Business Development</li>
+                        <li>Client Relationship Management</li>
+                        <li>Contract Negotiation</li>
+                        <li>Market Analysis</li>
+                        <li>Workflow Optimization</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>💻 Technical Skills</h3>
+                    <ul>
+                        <li>Microsoft Excel (Advanced)</li>
+                        <li>Linux Administration</li>
+                        <li>VPN Configuration (OpenVPN)</li>
+                        <li>Firewall Configuration (UFW)</li>
+                        <li>Python Basics</li>
+                        <li>Git & Version Control</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>☁️ Cloud & Security</h3>
+                    <ul>
+                        <li>Microsoft Azure</li>
+                        <li>AWS Basics</li>
+                        <li>Cloud Security</li>
+                        <li>Network Security</li>
+                        <li>SSH & Remote Access</li>
+                        <li>System Troubleshooting</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>🌍 Languages</h3>
+                    <ul>
+                        <li>Ukrainian (Native)</li>
+                        <li>Russian (Native)</li>
+                        <li>German (B2.2)</li>
+                        <li>English (B1)</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>📊 Analytics & Reporting</h3>
+                    <ul>
+                        <li>Data Analysis</li>
+                        <li>Pivot Tables & Dashboards</li>
+                        <li>Documentation & Reporting</li>
+                        <li>Statistical Analysis</li>
+                        <li>Performance Metrics</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>🎯 Soft Skills</h3>
+                    <ul>
+                        <li>Problem Solving</li>
+                        <li>Customer Service</li>
+                        <li>Team Collaboration</li>
+                        <li>Organizational Skills</li>
+                        <li>Adaptability</li>
+                        <li>Time Management</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <h2>Education & Certifications</h2>
+            <div class="education-grid">
+                <div class="education-card">
+                    <h3>Cyber Security Course</h3>
+                    <div class="institution">Go IT Course | Berlin, DE</div>
+                    <div class="date">September 2025 - Ongoing</div>
+                    <div class="details">
+                        Comprehensive cybersecurity training covering cloud security, network security, VPN configuration, and system administration.
+                    </div>
+                </div>
+
+                <div class="education-card">
+                    <h3>German Language Course - B2</h3>
+                    <div class="institution">TU Berlin | Berlin, DE</div>
+                    <div class="date">2023 - 2024</div>
+                    <div class="details">
+                        Advanced German language proficiency with focus on business communication and technical terminology.
+                    </div>
+                </div>
+
+                <div class="education-card">
+                    <h3>Payroll & Accounting Certificate</h3>
+                    <div class="institution">Udemy Online Course</div>
+                    <div class="date">2024</div>
+                    <div class="details">
+                        Certificate of Completion - Lohn, Gehalt und Entgeltabrechung (Payroll, Salary and Remuneration Accounting)
+                    </div>
+                </div>
+
+                <div class="education-card">
+                    <h3>Excel: Beginner to Advanced</h3>
+                    <div class="institution">Udemy Online Course</div>
+                    <div class="date">2024</div>
+                    <div class="details">
+                        Advanced Excel training including pivot tables, dashboards, complex formulas, and data analysis techniques.
+                    </div>
+                </div>
+
+                <div class="education-card">
+                    <h3>Intensive German Language Course</h3>
+                    <div class="institution">Lohr am Main</div>
+                    <div class="date">2023</div>
+                    <div class="details">
+                        A1 German Course and B2 Preparatory Course - Intensive language training for professional integration.
+                    </div>
+                </div>
+
+                <div class="education-card">
+                    <h3>Natural Sciences</h3>
+                    <div class="institution">Gymnasium 31 | Poltava, Ukraine</div>
+                    <div class="date">2012 - 2023</div>
+                    <div class="details">
+                        Completed General Education with GPA 1.7. Graduated 2023.
+                    </div>
+                </div>
+
+                <div class="education-card">
+                    <h3>Sales & Customer Service</h3>
+                    <div class="institution">Alfa Leasing</div>
+                    <div class="date">2021</div>
+                    <div class="details">
+                        Professional training in sales techniques and customer service excellence.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <div class="contact-content">
+                <p>I'm currently open to new opportunities in sales management, business development, and IT operations. Let's connect!</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i>📍</i>
+                        <span>Berlin, Germany</span>
+                    </div>
+                    <div class="contact-item">
+                        <i>📧</i>
+                        <span>korabelnikovaaleksandta20051@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i>📞</i>
+                        <span>+49 151 54015108</span>
+                    </div>
+                </div>
+                <a href="mailto:korabelnikovaaleksandta20051@gmail.com" class="contact-btn">Send Message</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Oleksandra Korabelnikova. All rights reserved.</p>
+        <p style="margin-top: 10px;">Sales Manager & Cloud Security Specialist | Berlin, Germany</p>
+    </footer>
+
+    <script>
+        // Translation Data
+        const translations = {
+            en: {
+                // Navigation
+                nav: {
+                    about: 'About',
+                    experience: 'Experience',
+                    projects: 'Projects',
+                    skills: 'Skills',
+                    education: 'Education',
+                    contact: 'Contact'
+                },
+                // Hero Section
+                hero: {
+                    name: 'Oleksandra Korabelnikova',
+                    roles: [
+                        'Sales Manager & Business Developer',
+                        'Cloud Security Enthusiast',
+                        'Data Analysis Expert',
+                        'Problem Solver',
+                        'Multilingual Professional'
+                    ]
+                },
+                // About Section
+                about: {
+                    title: 'About Me',
+                    paragraph1: "I'm an <span class='highlight'>ambitious and results-driven professional</span> with a proven background in sales management and office operations. Currently based in <span class='highlight'>Berlin, Germany</span>, I'm expanding my expertise in cloud security and IT systems.",
+                    paragraph2: "With extensive experience in <span class='highlight'>telecommunications sales</span> and a strong foundation in <span class='highlight'>data analysis</span>, I bring a unique blend of business acumen and technical skills. I'm highly skilled in advanced Microsoft Excel, including pivot tables, dashboards, and complex data analysis.",
+                    paragraph3: "Currently advancing my expertise in <span class='highlight'>cloud security, VPN configuration, and Linux administration</span> through hands-on projects. Known for exceptional organizational skills, precision under pressure, and a proactive approach to problem-solving.",
+                    keyStrengths: 'Key Strengths:',
+                    strengths: [
+                        '✓ Sales Management & Business Development',
+                        '✓ Cloud Security & Network Configuration',
+                        '✓ Advanced Data Analysis & Excel',
+                        '✓ Multilingual Communication',
+                        '✓ Problem-Solving & Technical Documentation',
+                        '✓ Workflow Optimization'
+                    ]
+                },
+                // Experience Section
+                experience: {
+                    title: 'Professional Experience',
+                    job1: {
+                        title: 'Sales Manager',
+                        company: 'Kyivstar | Ukraine',
+                        date: 'July 2020 - February 2022',
+                        duties: [
+                            'Led the full sales cycle from first contact to contract signing, coordinating internal teams as needed',
+                            'Built and maintained strong relationships with VP/C-level leaders across business and IT',
+                            'Demonstrated in-depth understanding of telecommunications products and services',
+                            'Strategized with team to win market share from competitors',
+                            'Consistently met and exceeded sales targets through effective negotiation'
+                        ]
+                    },
+                    job2: {
+                        title: 'Sales Manager',
+                        company: 'Alfa Leasing | Ukraine',
+                        date: 'March 2021 - February 2022',
+                        duties: [
+                            'Improved workflow efficiency by coordinating cross-functional teams and solving operational issues',
+                            'Applied strong problem-solving and technical skills to streamline processes',
+                            'Identified and cultivated new business opportunities within the agricultural sector',
+                            'Assessed client needs and tailored solutions to meet those needs effectively',
+                            'Built and maintained a network of contacts within agricultural and leasing industries',
+                            'Used data-driven approaches to optimize operations and support system functionality'
+                        ]
+                    }
+                },
+                // Projects Section
+                projects: {
+                    title: 'Technical Projects',
+                    project1: {
+                        title: 'Cloud & Network Security Lab',
+                        type: 'Microsoft Azure | OpenVPN Configuration',
+                        duration: 'Duration:',
+                        date: 'March 2025 - June 2025',
+                        description: 'Configured an OpenVPN server on a Linux VM to route all traffic through a secure VPN tunnel. Gained hands-on experience with cloud-based virtual private networks and Linux system administration.'
+                    },
+                    project2: {
+                        title: 'Advanced VPN Configuration',
+                        type: 'Linux System Administration | Network Security',
+                        duration: 'Duration:',
+                        date: 'July 2025 - December 2025',
+                        description: 'Implemented comprehensive OpenVPN server configuration including routing, firewall rules, and automated client configuration generation. Set up full-tunnel VPN routing with proper security measures.'
+                    },
+                    project3: {
+                        title: 'Cloud Infrastructure Management',
+                        type: 'Azure Virtual Machines | Network Configuration',
+                        duration: 'Duration:',
+                        date: 'Ongoing',
+                        description: 'Managed Azure VM networking, implemented security best practices, and automated deployment processes using system tools. Developed expertise in cloud operations and remote server management.'
+                    }
+                },
+                // Skills Section
+                skills: {
+                    title: 'Skills & Expertise',
+                    business: {
+                        title: '💼 Business Skills',
+                        items: ['Sales Management', 'Business Development', 'Client Relationship Management', 'Contract Negotiation', 'Market Analysis', 'Workflow Optimization']
+                    },
+                    technical: {
+                        title: '💻 Technical Skills',
+                        items: ['Microsoft Excel (Advanced)', 'Linux Administration', 'VPN Configuration (OpenVPN)', 'Firewall Configuration (UFW)', 'Python Basics', 'Git & Version Control']
+                    },
+                    cloud: {
+                        title: '☁️ Cloud & Security',
+                        items: ['Microsoft Azure', 'AWS Basics', 'Cloud Security', 'Network Security', 'SSH & Remote Access', 'System Troubleshooting']
+                    },
+                    languages: {
+                        title: '🌍 Languages',
+                        items: ['Ukrainian (Native)', 'Russian (Native)', 'German (B2.2)', 'English (B1)']
+                    },
+                    analytics: {
+                        title: '📊 Analytics & Reporting',
+                        items: ['Data Analysis', 'Pivot Tables & Dashboards', 'Documentation & Reporting', 'Statistical Analysis', 'Performance Metrics']
+                    },
+                    soft: {
+                        title: '🎯 Soft Skills',
+                        items: ['Problem Solving', 'Customer Service', 'Team Collaboration', 'Organizational Skills', 'Adaptability', 'Time Management']
+                    }
+                },
+                // Education Section
+                education: {
+                    title: 'Education & Certifications',
+                    items: [
+                        {
+                            title: 'Cyber Security Course',
+                            institution: 'Go IT Course | Berlin, DE',
+                            date: 'September 2025 - Ongoing',
+                            details: 'Comprehensive cybersecurity training covering cloud security, network security, VPN configuration, and system administration.'
+                        },
+                        {
+                            title: 'German Language Course - B2',
+                            institution: 'TU Berlin | Berlin, DE',
+                            date: '2023 - 2024',
+                            details: 'Advanced German language proficiency with focus on business communication and technical terminology.'
+                        },
+                        {
+                            title: 'Payroll & Accounting Certificate',
+                            institution: 'Udemy Online Course',
+                            date: '2024',
+                            details: 'Certificate of Completion - Lohn, Gehalt und Entgeltabrechung (Payroll, Salary and Remuneration Accounting)'
+                        },
+                        {
+                            title: 'Excel: Beginner to Advanced',
+                            institution: 'Udemy Online Course',
+                            date: '2024',
+                            details: 'Advanced Excel training including pivot tables, dashboards, complex formulas, and data analysis techniques.'
+                        },
+                        {
+                            title: 'Intensive German Language Course',
+                            institution: 'Lohr am Main',
+                            date: '2023',
+                            details: 'A1 German Course and B2 Preparatory Course - Intensive language training for professional integration.'
+                        },
+                        {
+                            title: 'Natural Sciences',
+                            institution: 'Gymnasium 31 | Poltava, Ukraine',
+                            date: '2012 - 2023',
+                            details: 'Completed General Education with GPA 1.7. Graduated 2023.'
+                        },
+                        {
+                            title: 'Sales & Customer Service',
+                            institution: 'Alfa Leasing',
+                            date: '2021',
+                            details: 'Professional training in sales techniques and customer service excellence.'
+                        }
+                    ]
+                },
+                // Contact Section
+                contact: {
+                    title: 'Get In Touch',
+                    description: "I'm currently open to new opportunities in sales management, business development, and IT operations. Let's connect!",
+                    location: 'Berlin, Germany',
+                    button: 'Send Message'
+                },
+                // Footer
+                footer: {
+                    rights: '© 2025 Oleksandra Korabelnikova. All rights reserved.',
+                    subtitle: 'Sales Manager & Cloud Security Specialist | Berlin, Germany'
+                }
+            },
+            uk: {
+                // Navigation
+                nav: {
+                    about: 'Про мене',
+                    experience: 'Досвід',
+                    projects: 'Проєкти',
+                    skills: 'Навички',
+                    education: 'Освіта',
+                    contact: 'Контакти'
+                },
+                // Hero Section
+                hero: {
+                    name: 'Олександра Корабельнікова',
+                    roles: [
+                        'Менеджер з продажу & Розробник бізнесу',
+                        'Ентузіаст хмарної безпеки',
+                        'Експерт з аналізу даних',
+                        'Вирішувач проблем',
+                        'Багатомовний професіонал'
+                    ]
+                },
+                // About Section
+                about: {
+                    title: 'Про мене',
+                    paragraph1: "Я <span class='highlight'>амбітний та цілеспрямований професіонал</span> з доведеним досвідом управління продажами та офісними операціями. Наразі базуюся в <span class='highlight'>Берліні, Німеччина</span>, розширюю свій досвід у сфері хмарної безпеки та IT-систем.",
+                    paragraph2: "Маючи великий досвід роботи в <span class='highlight'>телекомунікаційних продажах</span> та міцну основу в <span class='highlight'>аналізі даних</span>, я поєдную унікальну комбінацію ділової кмітливості та технічних навичок. Володію досконалими навичками роботи з Microsoft Excel, включаючи зведені таблиці, панелі інструментів та складний аналіз даних.",
+                    paragraph3: "Зараз розвиваю свій досвід у <span class='highlight'>хмарній безпеці, налаштуванні VPN та адмініструванні Linux</span> через практичні проєкти. Відома виняткової організаційними навичками, точністю під тиском та проактивним підходом до вирішення проблем.",
+                    keyStrengths: 'Ключові переваги:',
+                    strengths: [
+                        '✓ Управління продажами та розвиток бізнесу',
+                        '✓ Хмарна безпека та налаштування мережі',
+                        '✓ Розширений аналіз даних та Excel',
+                        '✓ Багатомовна комунікація',
+                        '✓ Вирішення проблем та технічна документація',
+                        '✓ Оптимізація робочих процесів'
+                    ]
+                },
+                // Experience Section
+                experience: {
+                    title: 'Професійний досвід',
+                    job1: {
+                        title: 'Менеджер з продажу',
+                        company: 'Київстар | Україна',
+                        date: 'Липень 2020 - Лютий 2022',
+                        duties: [
+                            'Керував повним циклом продажів від першого контакту до підписання контракту, координуючи внутрішні команди за потреби',
+                            'Побудував та підтримував міцні відносини з керівниками вищого рівня в бізнесі та IT',
+                            'Продемонстрував глибоке розуміння телекомунікаційних продуктів та послуг',
+                            'Розробляв стратегії разом з командою для завоювання частки ринку у конкурентів',
+                            'Постійно досягав та перевищував цілі продажів через ефективні переговори'
+                        ]
+                    },
+                    job2: {
+                        title: 'Менеджер з продажу',
+                        company: 'Альфа Лізинг | Україна',
+                        date: 'Березень 2021 - Лютий 2022',
+                        duties: [
+                            'Покращив ефективність робочого процесу, координуючи міжфункціональні команди та вирішуючи операційні проблеми',
+                            'Застосовував сильні навички вирішення проблем та технічні навички для оптимізації процесів',
+                            'Визначав та розвивав нові бізнес-можливості в аграрному секторі',
+                            'Оцінював потреби клієнтів та адаптував рішення для ефективного задоволення цих потреб',
+                            'Будував та підтримував мережу контактів в аграрній та лізинговій галузях',
+                            'Використовував підходи на основі даних для оптимізації операцій та підтримки функціональності системи'
+                        ]
+                    }
+                },
+                // Projects Section
+                projects: {
+                    title: 'Технічні проєкти',
+                    project1: {
+                        title: 'Лабораторія хмарної та мережевої безпеки',
+                        type: 'Microsoft Azure | Конфігурація OpenVPN',
+                        duration: 'Тривалість:',
+                        date: 'Березень 2025 - Червень 2025',
+                        description: 'Налаштував сервер OpenVPN на Linux VM для маршрутизації всього трафіку через безпечний VPN-тунель. Отримав практичний досвід роботи з хмарними віртуальними приватними мережами та адмініструванням Linux.'
+                    },
+                    project2: {
+                        title: 'Розширена конфігурація VPN',
+                        type: 'Адміністрування системи Linux | Мережева безпека',
+                        duration: 'Тривалість:',
+                        date: 'Липень 2025 - Грудень 2025',
+                        description: 'Впровадив комплексну конфігурацію сервера OpenVPN, включаючи маршрутизацію, правила брандмауера та автоматичну генерацію конфігурації клієнта. Налаштував повнотунельну маршрутизацію VPN з належними заходами безпеки.'
+                    },
+                    project3: {
+                        title: 'Управління хмарною інфраструктурою',
+                        type: 'Віртуальні машини Azure | Налаштування мережі',
+                        duration: 'Тривалість:',
+                        date: 'В процесі',
+                        description: 'Керував мережею Azure VM, впроваджував найкращі практики безпеки та автоматизував процеси розгортання за допомогою системних інструментів. Розвинув експертизу в хмарних операціях та віддаленому управлінні серверами.'
+                    }
+                },
+                // Skills Section
+                skills: {
+                    title: 'Навички та експертиза',
+                    business: {
+                        title: '💼 Бізнес-навички',
+                        items: ['Управління продажами', 'Розвиток бізнесу', 'Управління відносинами з клієнтами', 'Переговори про контракти', 'Ринковий аналіз', 'Оптимізація робочого процесу']
+                    },
+                    technical: {
+                        title: '💻 Технічні навички',
+                        items: ['Microsoft Excel (Розширений)', 'Адміністрування Linux', 'Конфігурація VPN (OpenVPN)', 'Конфігурація брандмауера (UFW)', 'Основи Python', 'Git та контроль версій']
+                    },
+                    cloud: {
+                        title: '☁️ Хмара та безпека',
+                        items: ['Microsoft Azure', 'Основи AWS', 'Хмарна безпека', 'Мережева безпека', 'SSH та віддалений доступ', 'Вирішення системних проблем']
+                    },
+                    languages: {
+                        title: '🌍 Мови',
+                        items: ['Українська (Рідна)', 'Російська (Рідна)', 'Німецька (B2.2)', 'Англійська (B1)']
+                    },
+                    analytics: {
+                        title: '📊 Аналітика та звітність',
+                        items: ['Аналіз даних', 'Зведені таблиці та панелі', 'Документація та звітність', 'Статистичний аналіз', 'Метрики продуктивності']
+                    },
+                    soft: {
+                        title: '🎯 М\'які навички',
+                        items: ['Вирішення проблем', 'Обслуговування клієнтів', 'Командна співпраця', 'Організаційні навички', 'Адаптивність', 'Управління часом']
+                    }
+                },
+                // Education Section
+                education: {
+                    title: 'Освіта та сертифікати',
+                    items: [
+                        {
+                            title: 'Курс кібербезпеки',
+                            institution: 'Go IT Course | Берлін, Німеччина',
+                            date: 'Вересень 2025 - В процесі',
+                            details: 'Комплексне навчання з кібербезпеки, що охоплює хмарну безпеку, мережеву безпеку, конфігурацію VPN та адміністрування систем.'
+                        },
+                        {
+                            title: 'Курс німецької мови - B2',
+                            institution: 'TU Berlin | Берлін, Німеччина',
+                            date: '2023 - 2024',
+                            details: 'Просунуте володіння німецькою мовою з акцентом на діловій комунікації та технічній термінології.'
+                        },
+                        {
+                            title: 'Сертифікат з розрахунку заробітної плати та бухгалтерії',
+                            institution: 'Udemy онлайн-курс',
+                            date: '2024',
+                            details: 'Сертифікат про завершення - Lohn, Gehalt und Entgeltabrechung (Розрахунок заробітної плати та винагороди)'
+                        },
+                        {
+                            title: 'Excel: від початківця до просунутого',
+                            institution: 'Udemy онлайн-курс',
+                            date: '2024',
+                            details: 'Просунуте навчання Excel, включаючи зведені таблиці, панелі інструментів, складні формули та методи аналізу даних.'
+                        },
+                        {
+                            title: 'Інтенсивний курс німецької мови',
+                            institution: 'Lohr am Main',
+                            date: '2023',
+                            details: 'Курс німецької мови A1 та підготовчий курс B2 - Інтенсивна мовна підготовка для професійної інтеграції.'
+                        },
+                        {
+                            title: 'Природничі науки',
+                            institution: 'Гімназія 31 | Полтава, Україна',
+                            date: '2012 - 2023',
+                            details: 'Завершена загальна освіта з середнім балом 1.7. Випуск 2023.'
+                        },
+                        {
+                            title: 'Продажі та обслуговування клієнтів',
+                            institution: 'Альфа Лізинг',
+                            date: '2021',
+                            details: 'Професійне навчання методам продажу та відмінності в обслуговуванні клієнтів.'
+                        }
+                    ]
+                },
+                // Contact Section
+                contact: {
+                    title: 'Зв\'яжіться зі мною',
+                    description: 'Зараз я відкрита до нових можливостей в управлінні продажами, розвитку бізнесу та IT-операціях. Давайте зв\'яжемося!',
+                    location: 'Берлін, Німеччина',
+                    button: 'Надіслати повідомлення'
+                },
+                // Footer
+                footer: {
+                    rights: '© 2025 Олександра Корабельнікова. Всі права захищені.',
+                    subtitle: 'Менеджер з продажу та спеціаліст з хмарної безпеки | Берлін, Німеччина'
+                }
+            }
+        };
+
+        let currentLang = 'en';
+
+        // Language Switching Function
+        function switchLanguage(lang) {
+            if (lang === currentLang) return;
+            
+            currentLang = lang;
+            const t = translations[lang];
+
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update Navigation
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks[0].textContent = t.nav.about;
+            navLinks[1].textContent = t.nav.experience;
+            navLinks[2].textContent = t.nav.projects;
+            navLinks[3].textContent = t.nav.skills;
+            navLinks[4].textContent = t.nav.education;
+            navLinks[5].textContent = t.nav.contact;
+
+            // Update Hero
+            document.querySelector('.hero h1').textContent = t.hero.name;
+            texts = t.hero.roles;
+            textIndex = 0;
+            charIndex = 0;
+            isDeleting = false;
+
+            // Update About Section
+            document.querySelector('#about h2').textContent = t.about.title;
+            const aboutParagraphs = document.querySelectorAll('#about .about-text p');
+            aboutParagraphs[0].innerHTML = t.about.paragraph1;
+            aboutParagraphs[1].innerHTML = t.about.paragraph2;
+            aboutParagraphs[2].innerHTML = t.about.paragraph3;
+            aboutParagraphs[3].innerHTML = `<strong style="color: #667eea; font-size: 1.2em;">${t.about.keyStrengths}</strong>`;
+            aboutParagraphs[4].innerHTML = t.about.strengths[0];
+            aboutParagraphs[5].innerHTML = t.about.strengths[1];
+            aboutParagraphs[6].innerHTML = t.about.strengths[2];
+            aboutParagraphs[7].innerHTML = t.about.strengths[3];
+            aboutParagraphs[8].innerHTML = t.about.strengths[4];
+            aboutParagraphs[9].innerHTML = t.about.strengths[5];
+
+            // Update Experience Section
+            document.querySelector('#experience h2').textContent = t.experience.title;
+            const job1 = document.querySelectorAll('.timeline-item')[0];
+            job1.querySelector('h3').textContent = t.experience.job1.title;
+            job1.querySelector('.company').textContent = t.experience.job1.company;
+            job1.querySelector('.date').textContent = t.experience.job1.date;
+            const job1Duties = job1.querySelectorAll('li');
+            t.experience.job1.duties.forEach((duty, i) => {
+                if (job1Duties[i]) job1Duties[i].textContent = duty;
+            });
+
+            const job2 = document.querySelectorAll('.timeline-item')[1];
+            job2.querySelector('h3').textContent = t.experience.job2.title;
+            job2.querySelector('.company').textContent = t.experience.job2.company;
+            job2.querySelector('.date').textContent = t.experience.job2.date;
+            const job2Duties = job2.querySelectorAll('li');
+            t.experience.job2.duties.forEach((duty, i) => {
+                if (job2Duties[i]) job2Duties[i].textContent = duty;
+            });
+
+            // Update Projects Section
+            document.querySelector('#projects h2').textContent = t.projects.title;
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            projectCards[0].querySelector('h3').textContent = t.projects.project1.title;
+            projectCards[0].querySelector('.project-type').textContent = t.projects.project1.type;
+            projectCards[0].querySelectorAll('p')[0].innerHTML = `<strong>${t.projects.project1.duration}</strong> ${t.projects.project1.date}`;
+            projectCards[0].querySelectorAll('p')[1].textContent = t.projects.project1.description;
+
+            projectCards[1].querySelector('h3').textContent = t.projects.project2.title;
+            projectCards[1].querySelector('.project-type').textContent = t.projects.project2.type;
+            projectCards[1].querySelectorAll('p')[0].innerHTML = `<strong>${t.projects.project2.duration}</strong> ${t.projects.project2.date}`;
+            projectCards[1].querySelectorAll('p')[1].textContent = t.projects.project2.description;
+
+            projectCards[2].querySelector('h3').textContent = t.projects.project3.title;
+            projectCards[2].querySelector('.project-type').textContent = t.projects.project3.type;
+            projectCards[2].querySelectorAll('p')[0].innerHTML = `<strong>${t.projects.project3.duration}</strong> ${t.projects.project3.date}`;
+            projectCards[2].querySelectorAll('p')[1].textContent = t.projects.project3.description;
+
+            // Update Skills Section
+            document.querySelector('#skills h2').textContent = t.skills.title;
+            const skillCategories = document.querySelectorAll('.skill-category');
+            
+            skillCategories[0].querySelector('h3').textContent = t.skills.business.title;
+            skillCategories[0].querySelectorAll('li').forEach((li, i) => {
+                if (t.skills.business.items[i]) li.textContent = t.skills.business.items[i];
+            });
+
+            skillCategories[1].querySelector('h3').textContent = t.skills.technical.title;
+            skillCategories[1].querySelectorAll('li').forEach((li, i) => {
+                if (t.skills.technical.items[i]) li.textContent = t.skills.technical.items[i];
+            });
+
+            skillCategories[2].querySelector('h3').textContent = t.skills.cloud.title;
+            skillCategories[2].querySelectorAll('li').forEach((li, i) => {
+                if (t.skills.cloud.items[i]) li.textContent = t.skills.cloud.items[i];
+            });
+
+            skillCategories[3].querySelector('h3').textContent = t.skills.languages.title;
+            skillCategories[3].querySelectorAll('li').forEach((li, i) => {
+                if (t.skills.languages.items[i]) li.textContent = t.skills.languages.items[i];
+            });
+
+            skillCategories[4].querySelector('h3').textContent = t.skills.analytics.title;
+            skillCategories[4].querySelectorAll('li').forEach((li, i) => {
+                if (t.skills.analytics.items[i]) li.textContent = t.skills.analytics.items[i];
+            });
+
+            skillCategories[5].querySelector('h3').textContent = t.skills.soft.title;
+            skillCategories[5].querySelectorAll('li').forEach((li, i) => {
+                if (t.skills.soft.items[i]) li.textContent = t.skills.soft.items[i];
+            });
+
+            // Update Education Section
+            document.querySelector('#education h2').textContent = t.education.title;
+            const educationCards = document.querySelectorAll('.education-card');
+            t.education.items.forEach((item, i) => {
+                if (educationCards[i]) {
+                    educationCards[i].querySelector('h3').textContent = item.title;
+                    educationCards[i].querySelector('.institution').textContent = item.institution;
+                    educationCards[i].querySelector('.date').textContent = item.date;
+                    educationCards[i].querySelector('.details').textContent = item.details;
+                }
+            });
+
+            // Update Contact Section
+            document.querySelector('#contact h2').textContent = t.contact.title;
+            document.querySelector('.contact-content > p').textContent = t.contact.description;
+            document.querySelectorAll('.contact-item span')[0].textContent = t.contact.location;
+            document.querySelector('.contact-btn').textContent = t.contact.button;
+
+            // Update Footer
+            const footerParagraphs = document.querySelectorAll('footer p');
+            footerParagraphs[0].textContent = t.footer.rights;
+            footerParagraphs[1].textContent = t.footer.subtitle;
+        }
+
+        // Typing Animation
+        let texts = [
+            'Sales Manager & Business Developer',
+            'Cloud Security Enthusiast',
+            'Data Analysis Expert',
+            'Problem Solver',
+            'Multilingual Professional'
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typing-text');
+
+        function type() {
+            const currentText = texts[textIndex];
+            
+            if (isDeleting) {
+                typingElement.innerHTML = currentText.substring(0, charIndex - 1) + '<span class="cursor"></span>';
+                charIndex--;
+            } else {
+                typingElement.innerHTML = currentText.substring(0, charIndex + 1) + '<span class="cursor"></span>';
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        // Start typing animation
+        setTimeout(type, 1000);
+
+        // Particles Animation
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 100;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = Math.random() * 2 + 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > canvas.width) this.vx = -this.vx;
+                if (this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(102, 126, 234, 0.5)';
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+
+            // Connect nearby particles
+            particles.forEach((p1, i) => {
+                particles.slice(i + 1).forEach(p2 => {
+                    const dx = p1.x - p2.x;
+                    const dy = p1.y - p2.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 100) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(102, 126, 234, ${0.2 - distance / 500})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                });
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('nav a, a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const targetSection = document.querySelector(href);
+                    
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Email click handler with clipboard fallback
+        document.querySelectorAll('a[href^="mailto:"]').forEach(emailLink => {
+            emailLink.addEventListener('click', function(e) {
+                const email = this.getAttribute('href').replace('mailto:', '');
+                
+                // Try to copy to clipboard as fallback
+                navigator.clipboard.writeText(email).then(() => {
+                    // Create a temporary notification
+                    const notification = document.createElement('div');
+                    notification.textContent = 'Email copied to clipboard!';
+                    notification.style.position = 'fixed';
+                    notification.style.top = '20px';
+                    notification.style.right = '20px';
+                    notification.style.background = 'linear-gradient(45deg, #667eea, #764ba2)';
+                    notification.style.color = 'white';
+                    notification.style.padding = '15px 25px';
+                    notification.style.borderRadius = '10px';
+                    notification.style.zIndex = '10000';
+                    notification.style.boxShadow = '0 5px 20px rgba(102, 126, 234, 0.5)';
+                    notification.style.animation = 'fadeInDown 0.3s ease';
+                    
+                    document.body.appendChild(notification);
+                    
+                    setTimeout(() => {
+                        notification.style.animation = 'fadeInUp 0.3s ease';
+                        notification.style.opacity = '0';
+                    }, 2000);
+                    
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 2300);
+                }).catch(() => {
+                    // If clipboard fails, just let mailto work normally
+                });
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Magnetic effect for buttons
+        const magneticElements = document.querySelectorAll('.contact-btn, .social-icon');
+        
+        magneticElements.forEach(element => {
+            element.addEventListener('mousemove', (e) => {
+                const rect = element.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                element.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            });
+            
+            element.addEventListener('mouseleave', () => {
+                element.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        // Subtle mouse glow effect
+        let lastGlowTime = 0;
+        const glowDelay = 100;
+        
+        document.addEventListener('mousemove', (e) => {
+            const currentTime = Date.now();
+            
+            if (currentTime - lastGlowTime > glowDelay) {
+                const glow = document.createElement('div');
+                glow.style.position = 'fixed';
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+                glow.style.width = '150px';
+                glow.style.height = '150px';
+                glow.style.background = 'radial-gradient(circle, rgba(102, 126, 234, 0.08) 0%, transparent 70%)';
+                glow.style.pointerEvents = 'none';
+                glow.style.transform = 'translate(-50%, -50%)';
+                glow.style.zIndex = '1';
+                glow.style.transition = 'opacity 0.5s ease';
+                
+                document.body.appendChild(glow);
+                
+                setTimeout(() => {
+                    glow.style.opacity = '0';
+                }, 100);
+                
+                setTimeout(() => {
+                    glow.remove();
+                }, 600);
+                
+                lastGlowTime = currentTime;
+            }
+        });
+    </script>
+</body>
+</html>
